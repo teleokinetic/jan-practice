@@ -5,7 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="robots" content="noindex, nofollow">
   <title>Jan's Practice Map</title>
-  <meta name="theme-color" content="#FAF7F1">
+  <meta name="theme-color" content="#12171E" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#EEF0F2" media="(prefers-color-scheme: light)">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" href="icon-192.png" type="image/png">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -15,20 +16,38 @@
   <meta name="apple-mobile-web-app-title" content="Practice Map">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Source+Sans+3:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600&display=swap">
 <style>
+/* Jan's Practice Map — v2, in the Strength Rebuild look.
+   Slate and sky, Dusk (dark) or Overcast (light) by the phone's setting. Rows sit on the page,
+   split by hairlines; the phrase card is the one raised surface. Words are the system font in
+   two weights; Barlow Condensed is kept for numbers (minutes, reps, intervals). */
+
 /* ---- 1. tokens ---- */
 :root {
-  color-scheme: light;
-  --bg:#FAF7F1; --raised:#F1EBDE; --raised-2:#E9E1CF; --card:#FFFDF9;
-  --text:#2E2A24; --head:#2B3442; --soft:#4A463E; --muted:#665F51;
-  --accent:#3A5A80; --accent-hover:#2E4A6B; --wash:rgba(58,90,128,.10); --danger:#8A3B2E;
-  --rule:#E3DBCB; --rule-strong:#CBC1AC; --ink:#FBF9F4;
-  --display:"Newsreader","Iowan Old Style",Palatino,Georgia,serif;
-  --serif:"Source Serif 4",Georgia,serif;
-  --sans:"Source Sans 3","Helvetica Neue",Arial,system-ui,sans-serif;
-  --r:20px; --r-hero:24px; --r-in:14px; --col:480px;
-  --edge: max(16px, calc((100% - var(--col)) / 2 + 16px));
+  color-scheme: dark;
+  --bg:#12171E; --surface:#1B222C; --fill:rgba(200,215,230,.08); --fill-2:rgba(200,215,230,.14);
+  --sep:rgba(200,215,230,.10); --line:rgba(200,215,230,.20);
+  --ink:#EEF2F6; --dim:#95A3B2; --faint:#687587;
+  --accent:#9CC3E4; --accent-ink:#A9CDEB; --wash:rgba(156,195,228,.13); --on-accent:#0D1823;
+  --danger:#EE8A72; --field:#232C38; --orn:.30;
+  --shadow:0 1px 2px rgba(0,0,0,.3), 0 14px 36px rgba(0,0,0,.4);
+  --num:"Barlow Condensed","Avenir Next Condensed","Arial Narrow",sans-serif;
+  --body:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,sans-serif;
+  --ease:cubic-bezier(.2,.8,.2,1); --sheet:cubic-bezier(.32,.72,0,1);
+  --col:520px; --gutter:20px;
+  --edge: max(var(--gutter), calc((100% - var(--col)) / 2 + var(--gutter)));
+}
+@media (prefers-color-scheme: light) {
+  :root {
+    color-scheme: light;
+    --bg:#EEF0F2; --surface:#FFFFFF; --fill:rgba(21,25,30,.06); --fill-2:rgba(21,25,30,.10);
+    --sep:rgba(21,25,30,.11); --line:rgba(21,25,30,.26);
+    --ink:#15191E; --dim:#545C66; --faint:#868E98;
+    --accent:#24425F; --accent-ink:#22405C; --wash:rgba(36,66,95,.09); --on-accent:#F2F5F8;
+    --danger:#A6432A; --field:#FFFFFF; --orn:.34;
+    --shadow:0 1px 2px rgba(21,25,30,.08), 0 12px 32px rgba(21,25,30,.16);
+  }
 }
 
 /* ---- 2. base ---- */
@@ -36,193 +55,206 @@
 [hidden] { display: none !important; }
 html { -webkit-text-size-adjust: 100%; }
 html, body { background: var(--bg); }
-body { margin: 0; color: var(--text); font: 17px/1.5 var(--serif); -webkit-font-smoothing: antialiased; min-height: 100dvh; }
-a { color: var(--accent); }
-::selection { background: var(--accent); color: var(--ink); }
+body { margin: 0; color: var(--ink); font: 17px/1.38 var(--body); letter-spacing: -.01em; -webkit-font-smoothing: antialiased; min-height: 100dvh; -webkit-tap-highlight-color: transparent; overflow-x: clip; }
+a { color: inherit; text-decoration: none; }
+b { font-weight: 600; }
+::selection { background: var(--accent); color: var(--on-accent); }
+:focus { outline: none; }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 6px; }
-button { -webkit-tap-highlight-color: transparent; font: inherit; color: inherit; }
-main { max-width: var(--col); margin: 0 auto; padding: calc(14px + env(safe-area-inset-top, 0px)) 16px calc(28px + env(safe-area-inset-bottom, 0px)); }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; letter-spacing: inherit; text-align: left; }
+p { margin: 0; }
+main { max-width: var(--col); margin: 0 auto; padding: calc(10px + env(safe-area-inset-top, 0px)) var(--gutter) calc(40px + env(safe-area-inset-bottom, 0px)); }
 artifact-local { display: contents; }
 .screen { display: none; }
-.screen[data-local-active] { display: block; }
+.screen[data-local-active] { display: block; animation: rise .4s var(--ease) both; }
+@keyframes rise { from { opacity: 0; transform: translateY(6px); } }
+.ico { flex: none; stroke: currentColor; fill: none; }
 
 /* ---- 3. shared pieces ---- */
-.lbl { margin: 0; font: 600 13px/1.3 var(--sans); color: var(--accent); }
-.topbar { display: flex; align-items: center; justify-content: space-between; min-height: 44px; margin-bottom: 14px; padding-right: 56px; }
-.wordmark { font: 400 22px/1.1 var(--display); color: var(--accent); }
-.back { border: 0; background: none; cursor: pointer; min-height: 44px; padding: 0 12px 0 0; display: inline-flex; align-items: center; font: 600 15px/1 var(--sans); color: var(--accent); }
-.stitle { font: 400 30px/1.1 var(--display); color: var(--head); margin: 0 0 4px; text-wrap: balance; }
-.sintro { margin: 0 0 14px; font: 15px/1.4 var(--sans); color: var(--muted); }
-.footnote { margin: 14px 0 0; font: 15px/1.4 var(--sans); color: var(--muted); }
-.card { background: var(--card); border: 1px solid var(--rule); border-radius: var(--r); padding: 16px; }
-.soft { background: var(--raised); border: 0; }
-.chev { flex: none; stroke: var(--accent); }
-/* buttons: filled pill · outline pill · wash pill · bare */
-.send { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 20px; border: 0; border-radius: 999px; background: var(--accent); color: var(--ink); font: 700 15px/1 var(--sans); cursor: pointer; transition: background .15s ease; }
+.topbar { display: flex; align-items: center; min-height: 44px; padding-right: 56px; }
+.back { display: inline-flex; align-items: center; gap: 2px; min-height: 44px; padding-right: 14px; margin-left: -6px; color: var(--accent-ink); font-size: 17px; }
+.stitle { margin: 4px 0 0; font-size: 28px; font-weight: 600; letter-spacing: -.024em; line-height: 1.15; text-wrap: balance; }
+.sintro { margin-top: 6px; font-size: 15px; color: var(--dim); }
+.eyebrow { display: block; font-size: 13px; font-weight: 600; color: var(--dim); }
+.rows { display: flex; flex-direction: column; margin-top: 22px; }
+.rows > * { border-top: .5px solid var(--sep); }
+.rows.closed { border-bottom: .5px solid var(--sep); }
+.rname { font-size: 17px; font-weight: 600; letter-spacing: -.012em; line-height: 1.25; }
+.rsub { font-size: 15px; color: var(--dim); }
+.chev { flex: none; color: var(--faint); }
+.min { flex: none; white-space: nowrap; }
+.min .n { font: 600 22px/1 var(--num); font-variant-numeric: tabular-nums; }
+.min .u { font-size: 13px; color: var(--dim); }
+.footnote { margin-top: 14px; font-size: 15px; color: var(--dim); }
+/* buttons: filled · outline · bare */
+.send { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 22px; border-radius: 14px; background: var(--accent); color: var(--on-accent); font-size: 17px; font-weight: 600; transition: transform .16s var(--ease), opacity .16s; }
 .send[disabled] { opacity: .55; cursor: default; }
-.ghost { display: inline-flex; align-items: center; justify-content: center; min-height: 40px; padding: 0 16px; border: 1px solid var(--rule-strong); border-radius: 999px; background: var(--card); color: var(--accent); font: 600 15px/1 var(--sans); cursor: pointer; }
-.ghost.danger { color: var(--danger); border-color: transparent; background: none; text-decoration: underline; text-underline-offset: 3px; padding: 0 8px; }
-.pillbtn { display: inline-flex; align-items: center; min-height: 40px; padding: 0 16px; border: 0; border-radius: 999px; background: var(--wash); color: var(--accent); font: 600 15px/1 var(--sans); cursor: pointer; }
-.reset { border: 0; background: none; cursor: pointer; min-height: 44px; padding: 0 0 0 12px; display: inline-flex; align-items: center; font: 600 13px/1 var(--sans); color: var(--muted); text-decoration: underline; text-underline-offset: 3px; }
-.nstatus { font: 15px/1.4 var(--sans); color: var(--muted); }
+.ghost { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 18px; border-radius: 14px; background: var(--fill); color: var(--ink); font-size: 15px; font-weight: 600; }
+.ghost.danger { color: var(--danger); background: none; text-decoration: underline; text-underline-offset: 3px; padding: 0 8px; }
+.reset { display: inline-flex; align-items: center; min-height: 44px; padding: 0 0 0 12px; font-size: 13px; font-weight: 600; color: var(--dim); text-decoration: underline; text-underline-offset: 3px; }
+.nstatus { font-size: 15px; color: var(--dim); }
 .nstatus.err { color: var(--danger); font-weight: 600; }
-p.nstatus { margin: 8px 0 0; }
+p.nstatus { margin-top: 8px; }
+.send:active, .go:active { transform: scale(.96); }
+.door:active, .row-link:active, .lrow:active, .chap:active, .fold > summary:active { opacity: .55; }
 
-/* ---- 4. quick note: round + button top-right on every screen, sheet drops under it ---- */
-#fab { position: fixed; z-index: 30; top: calc(14px + env(safe-area-inset-top, 0px)); right: var(--edge); width: 44px; height: 44px; border: 0; border-radius: 50%; background: var(--wash); color: var(--accent); display: grid; place-items: center; cursor: pointer; transition: background .15s ease; }
-#fab svg { stroke: currentColor; }
-#sheet { position: fixed; z-index: 31; top: calc(66px + env(safe-area-inset-top, 0px)); right: var(--edge); left: var(--edge); max-width: 448px; margin-left: auto; background: var(--card); border: 1px solid var(--rule); border-radius: var(--r); padding: 16px; box-shadow: 0 1px 2px rgba(46,42,36,.08), 0 12px 32px rgba(46,42,36,.14); max-height: calc(100dvh - 90px); overflow: auto; }
-#sheet .lbl { margin-bottom: 8px; }
-#sheet textarea { width: 100%; min-height: 6rem; max-height: 30dvh; resize: vertical; font: 17px/1.5 var(--serif); color: var(--text); background: var(--bg); border: 1px solid var(--rule-strong); border-radius: var(--r-in); padding: 10px 12px; }
+/* ---- 4. quick note: round + top-right on every screen, sheet drops under it ---- */
+#fab { position: fixed; z-index: 30; top: calc(10px + env(safe-area-inset-top, 0px)); right: var(--edge); margin-right: -6px; width: 44px; height: 44px; border-radius: 50%; background: var(--wash); color: var(--accent-ink); display: grid; place-items: center; transition: background .15s var(--ease); }
+#sheet { position: fixed; z-index: 31; top: calc(62px + env(safe-area-inset-top, 0px)); right: var(--edge); left: var(--edge); max-width: 460px; margin-left: auto; background: var(--surface); border-radius: 20px; padding: 16px; box-shadow: var(--shadow); max-height: calc(100dvh - 90px); overflow: auto; }
+#sheet .eyebrow { margin-bottom: 8px; }
+#sheet textarea, textarea.nbox { width: 100%; resize: vertical; font: 17px/1.45 var(--body); color: var(--ink); background: var(--field); border: .5px solid var(--line); border-radius: 12px; padding: 12px 14px; }
+#sheet textarea { min-height: 6rem; max-height: 30dvh; }
 #sheet .rowb { display: flex; gap: 8px; justify-content: flex-end; margin-top: 12px; }
 body[data-local-edit] #fab, body[data-local-edit] #sheet { display: none; }
 
 /* ---- 5. edit bar (Tanner: open with #edit) ---- */
-#editbar { display: none; position: sticky; top: 0; z-index: 25; align-items: center; gap: 8px 12px; flex-wrap: wrap; padding: calc(8px + env(safe-area-inset-top, 0px)) var(--edge) 8px; background: rgba(250,247,241,.94); backdrop-filter: blur(8px); border-bottom: 1px solid var(--rule); font: 13px/1.4 var(--sans); color: var(--muted); }
+#editbar { display: none; position: sticky; top: 0; z-index: 25; align-items: center; gap: 8px 12px; flex-wrap: wrap; padding: calc(8px + env(safe-area-inset-top, 0px)) var(--edge) 8px; background: color-mix(in srgb, var(--bg) 92%, transparent); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); border-bottom: .5px solid var(--sep); font-size: 13px; color: var(--dim); }
 body[data-local-edit] #editbar { display: flex; }
 #editbar .grow { flex: 1 1 auto; }
-#editbar .st { min-width: 4rem; text-align: right; font: 600 12px/1.4 var(--sans); color: var(--accent); }
-#editbar button { min-height: 36px; padding: 0 14px; border: 1px solid var(--rule-strong); border-radius: 999px; background: var(--card); color: var(--accent); font: 600 14px/1 var(--sans); cursor: pointer; }
-#editbar .edn { flex-basis: 100%; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; padding-top: 6px; border-top: 1px solid var(--rule); margin-top: 2px; }
-#editbar .ednl { font: 600 12px/1 var(--sans); color: var(--muted); margin-right: 2px; }
-#editbar .edn button { min-height: 32px; padding: 0 12px; font-size: 13px; border-color: var(--rule); color: var(--muted); }
-#editbar .edn button.on { background: var(--accent); border-color: var(--accent); color: var(--ink); }
-/* an emptied copy slot vanishes for Jan (label and all) and comes back in edit mode so it can be refilled */
-.fn:has(> .ed:empty), p.footnote.ed:empty, .pstep:has(> .lbody > .exname:empty), .exbody.ed:empty { display: none; }
-body[data-local-edit] .fn:has(> .ed:empty), body[data-local-edit] .pstep:has(> .lbody > .exname:empty) { display: grid; }
-body[data-local-edit] p.footnote.ed:empty, body[data-local-edit] .exbody.ed:empty { display: block; min-height: 1.2em; }
-body[data-local-edit] .fn:has(> .ed:empty) { display: block; }
+#editbar .st { min-width: 4rem; text-align: right; font-size: 12px; font-weight: 600; color: var(--accent-ink); }
+#editbar button { min-height: 36px; padding: 0 14px; border-radius: 10px; background: var(--fill); font-size: 14px; font-weight: 600; text-align: center; }
+#editbar .edn { flex-basis: 100%; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; padding-top: 6px; border-top: .5px solid var(--sep); margin-top: 2px; }
+#editbar .ednl { font-size: 12px; font-weight: 600; margin-right: 2px; }
+#editbar .edn button { min-height: 32px; padding: 0 12px; font-size: 13px; color: var(--dim); }
+#editbar .edn button.on { background: var(--accent); color: var(--on-accent); }
+body[data-local-edit] .ed { outline: 1px dashed var(--line); outline-offset: 2px; border-radius: 2px; cursor: text; }
+body[data-local-edit] .ed:focus { outline: 2px solid var(--accent); }
+body[data-local-edit] .ed:empty { display: inline-block; min-width: 3em; min-height: 1.2em; }
+body[data-local-edit] .edlink { display: none; }
+.edlink { display: none; color: var(--dim); padding: 12px 0; margin: -12px 0; font-size: 13px; text-decoration: underline; text-underline-offset: 3px; }
+/* an emptied copy slot vanishes for Jan (and comes back in edit mode so it can be refilled) */
 .prow:has(> .ed:empty:first-child) { display: none; }
 body[data-local-edit] .prow:has(> .ed:empty:first-child) { display: block; }
-body[data-local-edit] .prow > .ed:empty { display: block; min-height: 1.2em; }
-body[data-local-edit] .ed { outline: 1px dashed rgba(58,90,128,.35); outline-offset: 2px; border-radius: 2px; cursor: text; }
-body[data-local-edit] .ed:focus { outline: 2px solid var(--accent); outline-offset: 2px; }
-body[data-local-edit] .edlink { display: none; }
-.edlink { display: none; color: var(--accent); background: none; border: 0; padding: 12px 0; margin: -12px 0; cursor: pointer; font: 13px/1.4 var(--sans); text-decoration: underline; text-underline-offset: 3px; }
-footer { max-width: var(--col); margin: 0 auto; padding: 0 16px calc(24px + env(safe-area-inset-bottom, 0px)); display: flex; justify-content: space-between; gap: 12px 16px; flex-wrap: wrap; font: 13px/1.4 var(--sans); color: var(--muted); }
+.rsub.ed:empty, .footnote.ed:empty { display: none; }
+body[data-local-edit] .rsub.ed:empty, body[data-local-edit] .footnote.ed:empty { display: block; }
 
-/* ---- 6. home ---- */
-.hero { position: relative; width: 100%; text-align: left; cursor: pointer; background: var(--raised-2); border: 0; border-radius: var(--r-hero); padding: 18px 18px 16px; display: flex; flex-direction: column; gap: 6px; }
-.hero .glyph { position: absolute; top: 16px; right: 16px; opacity: .35; stroke: var(--accent); }
-.hero .hname { font: 400 28px/1.1 var(--display); color: var(--head); padding-right: 56px; text-wrap: balance; }
-.hero .hsub { font: 15px/1.35 var(--sans); color: var(--soft); }
-.hero .cta { margin-top: 12px; align-self: flex-start; display: inline-flex; align-items: center; gap: 8px; height: 42px; padding: 0 16px 0 14px; border-radius: 999px; background: var(--accent); color: var(--ink); font: 700 15px/1 var(--sans); }
-.hero .cta svg { fill: var(--ink); flex: none; }
-.two { margin-top: 12px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
-.tile { min-height: 136px; display: flex; flex-direction: column; gap: 4px; text-align: left; cursor: pointer; transition: border-color .15s ease; }
-.tile .tname { font: 400 24px/1.1 var(--display); color: var(--head); }
-.tile .tsub { font: 14px/1.35 var(--sans); color: var(--muted); }
-.tile .tlast { margin-top: auto; padding-top: 10px; font: 600 13px/1.3 var(--sans); color: var(--accent); }
-.also { gap: 5px; }
-.also .lbl { margin-bottom: 2px; }
-.arow { font: 14px/1.35 var(--sans); color: var(--text); }
-.arow .an { font-weight: 600; }
-.arow .dose { color: var(--muted); margin-left: .25em; }
-.pills { margin-top: 14px; display: flex; flex-wrap: wrap; gap: 8px; }
-.goal { margin-top: 14px; padding: 14px 18px 16px; display: flex; flex-direction: column; gap: 6px; }
-.goal .gline { font: italic 400 18px/1.3 var(--display); color: var(--text); text-wrap: pretty; }
-.goal .know { font: 14px/1.35 var(--sans); color: var(--soft); }
-.goal .know .k { font-weight: 600; }
-.home-foot { margin-top: 18px; display: flex; justify-content: space-between; align-items: center; gap: 12px; font: 13px/1.4 var(--sans); color: var(--muted); }
+/* ---- 6. home: the day's thing, set large on the page; the hill; Begin; then doors ---- */
+.greet { display: flex; flex-direction: column; padding-top: 2px; }
+.greet-date { font-size: 15px; color: var(--dim); }
+.greet-hi { font-size: 17px; font-weight: 600; letter-spacing: -.012em; line-height: 1.3; }
+.hero { display: flex; flex-direction: column; margin-top: 46px; }
+.hk { font-size: 15px; font-weight: 600; color: var(--accent-ink); }
+.htitle { margin: 6px 0 0; font-size: clamp(34px, 10.3vw, 44px); font-weight: 600; letter-spacing: -.034em; line-height: 1.05; }
+.hsub { margin-top: 6px; color: var(--dim); }
+.hill { position: relative; display: block; height: 30px; margin: 64px calc(-1 * var(--gutter)) 0; color: var(--accent); clip-path: inset(-80px 0 0 0); }
+.hill svg { position: absolute; right: 0; bottom: 0; opacity: var(--orn); overflow: visible; }
+.go { height: 56px; border-radius: 14px; margin-top: 16px; background: var(--accent); color: var(--on-accent); display: flex; align-items: center; justify-content: center; font-size: 17px; font-weight: 600; width: 100%; text-align: center; transition: transform .16s var(--ease); }
+.doors { margin-top: 30px; display: flex; flex-direction: column; }
+.door { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 58px; border-top: .5px solid var(--sep); }
+.door.big { min-height: 72px; }
+.door .dbody { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+.door .dname { font-size: 17px; font-weight: 600; letter-spacing: -.012em; }
+.door.big .dname { font-size: 22px; letter-spacing: -.018em; line-height: 1.2; }
+.home-foot { margin-top: 36px; display: flex; justify-content: space-between; align-items: center; gap: 12px; font-size: 13px; color: var(--faint); }
 
-/* ---- 7. movement lists ---- */
-.exname { font: 600 17px/1.3 var(--serif); color: var(--text); text-wrap: balance; }
-.dur { font: 600 13px/1.4 var(--sans); color: var(--muted); white-space: nowrap; }
-.exbody { font: 15px/1.4 var(--sans); color: var(--soft); }
-.fn { display: block; font: 13px/1.4 var(--sans); color: var(--muted); }
-.fk { font-weight: 600; color: var(--text); }
-.fn .fk { margin-right: .35em; }
-.chip { display: inline-block; font: 600 12px/1.3 var(--sans); color: var(--muted); background: var(--raised); border-radius: 999px; padding: 3px 10px; }
-.psec { margin: 18px 0 8px; }
-.moves { padding: 2px 16px; }
-.pstep { display: grid; grid-template-columns: 24px minmax(0, 1fr); column-gap: 12px; align-items: start; padding: 12px 0; border-top: 1px solid var(--rule); }
-.pstep:first-child { border-top: 0; }
-.pstep .pn { padding-top: 3px; font: 600 13px/1.4 var(--sans); color: var(--muted); }
-.pstep .lbody { display: flex; flex-direction: column; gap: 3px; }
-.pstep .exbody { color: var(--muted); }
+/* ---- 7. movement snacks ---- */
+.snack { display: flex; align-items: flex-start; gap: 14px; padding: 14px 0; }
+.snack.mid { align-items: center; }
+.snack .sbody { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+.thumb { position: relative; flex: none; width: 56px; height: 56px; border-radius: 12px; overflow: hidden; background: var(--fill); }
+.thumb img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 35%; }
+.thumb .pl { position: absolute; left: 50%; top: 50%; width: 26px; height: 26px; margin: -13px 0 0 -13px; border-radius: 50%; background: rgba(13,24,35,.6); display: grid; place-items: center; }
+.phcard { margin-top: 22px; width: 100%; background: var(--surface); border-radius: 16px; padding: 12px 16px 12px 12px; display: flex; align-items: center; gap: 14px; }
+.phcard .pthumb { position: relative; flex: none; width: 52px; height: 92px; border-radius: 10px; overflow: hidden; background: var(--fill); }
+.phcard .pthumb img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.phcard .pbody { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.phcard .pk { font-size: 13px; font-weight: 600; color: var(--accent-ink); }
 
+/* ---- 8. feldenkrais lessons ---- */
+.lrow { display: flex; align-items: flex-start; gap: 14px; padding: 14px 0; }
+.lplay { flex: none; width: 40px; height: 40px; border-radius: 50%; background: var(--wash); display: grid; place-items: center; margin-top: 1px; color: var(--accent-ink); }
+.lplay svg { fill: currentColor; }
+.lrow .lbody { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+.lrow .min { margin-top: 2px; }
+.tag { font-size: 13px; font-weight: 600; color: var(--accent-ink); }
+.ga { margin-top: 34px; }
+.ga + .rows { margin-top: 4px; }
 
-/* ---- 8. Jan: arrive card · form-demo frames · chapters + player ---- */
-.softcard { display: flex; flex-direction: column; gap: 6px; }
-.softbody { font: 15px/1.45 var(--sans); color: var(--soft); }
-.card > .fn { font: 15px/1.45 var(--sans); color: var(--soft); }
-.card > .fn .fk { color: var(--text); }
-.phrase { margin: 2px 0 4px; font: italic 400 22px/1.3 var(--display); color: var(--text); text-wrap: pretty; }
-.meta { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
-.pstep.vid { grid-template-columns: 24px minmax(0, 1fr) 64px; }
-.pstep.vid .dur { white-space: normal; text-align: right; }
-.rowthumb { position: relative; display: block; width: 64px; height: 64px; border-radius: 12px; overflow: hidden; background: var(--raised-2); }
-.rowthumb img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 35%; }
-.play { position: absolute; left: 50%; top: 50%; width: 56px; height: 56px; margin: -28px 0 0 -28px; border-radius: 50%; background: rgba(251,249,244,.92); display: grid; place-items: center; box-shadow: 0 2px 10px rgba(46,42,36,.18); pointer-events: none; }
-.play svg { fill: var(--accent); }
-.play.sm { width: 36px; height: 36px; margin: -18px 0 0 -18px; box-shadow: none; background: var(--ink); }
-.tc { font: 600 13px/1.4 var(--sans); color: var(--accent); white-space: nowrap; text-decoration: none; }
-.chap { width: 100%; border: 0; background: none; text-align: left; cursor: pointer; grid-template-columns: 24px minmax(0, 1fr) auto; align-items: center; column-gap: 12px; border-top: 1px solid var(--rule); }
-.chap:first-child { border-top: 0; }
-.chap .tc { padding-top: 0; min-width: 2.5rem; text-align: right; }
-.chap .tc[data-empty]::before { content: '\2014'; color: var(--muted); }
-.chap.now .exname { color: var(--accent); }
-.chap.now .pn { color: var(--accent); }
-.pcard { display: flex; gap: 14px; align-items: stretch; padding: 12px; margin-top: 14px; }
-.poster { position: relative; flex: none; width: 118px; height: 210px; border: 0; padding: 0; border-radius: 12px; overflow: hidden; background: var(--raised-2); cursor: pointer; }
+/* ---- 9. daily phrase: poster card · chapters + player ---- */
+.vcard { margin-top: 20px; background: var(--surface); border-radius: 16px; padding: 12px; display: flex; gap: 16px; align-items: stretch; }
+.poster { position: relative; flex: none; width: 112px; height: 200px; border-radius: 12px; overflow: hidden; background: var(--fill); }
 .poster img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.ptext { display: flex; flex-direction: column; gap: 6px; justify-content: center; min-width: 0; flex: 1; }
-.vtitle { font: 600 17px/1.3 var(--serif); color: var(--text); }
-.vsub { font: 14px/1.35 var(--sans); color: var(--muted); }
-.player { margin-top: 14px; }
-.pframe { position: relative; width: 100%; aspect-ratio: 9 / 16; max-height: 78dvh; border-radius: var(--r); overflow: hidden; background: var(--raised-2); }
+.play { position: absolute; left: 50%; top: 50%; width: 48px; height: 48px; margin: -24px 0 0 -24px; border-radius: 50%; background: rgba(13,24,35,.55); display: grid; place-items: center; pointer-events: none; }
+.play svg { fill: #fff; }
+.vtext { flex: 1; min-width: 0; display: flex; flex-direction: column; justify-content: center; gap: 4px; }
+.tc { font-size: 15px; font-weight: 600; color: var(--accent-ink); }
+.vtext .tc { margin-top: 8px; }
+.chaps { margin-top: 6px; display: flex; flex-direction: column; }
+.chap { position: relative; display: flex; align-items: center; gap: 12px; width: 100%; min-height: 58px; padding-left: 40px; }
+.chap + .chap::before { content: ''; position: absolute; top: 0; left: 40px; right: 0; border-top: .5px solid var(--sep); }
+.chap .pn { position: absolute; left: 0; top: 50%; margin-top: -14px; width: 28px; height: 28px; border-radius: 50%; box-shadow: inset 0 0 0 1.6px var(--faint); display: grid; place-items: center; font: 600 15px/1 var(--num); color: var(--dim); transition: background .25s var(--ease), box-shadow .25s var(--ease), color .25s var(--ease); }
+.chap .exname { flex: 1; min-width: 0; font-size: 17px; font-weight: 600; letter-spacing: -.012em; }
+.chap .ctime { font: 600 20px/1 var(--num); color: var(--dim); font-variant-numeric: tabular-nums; }
+.chap .ctime.word { font: 600 13px/1.3 var(--body); }
+.chap .ctime[data-empty]::before { content: '\2014'; }
+.chap.now .pn { background: var(--wash); box-shadow: inset 0 0 0 1.6px var(--accent); color: var(--accent-ink); }
+.chap.now .exname, .chap.now .ctime { color: var(--accent-ink); }
+.player { margin-top: 20px; }
+.pframe { position: relative; width: 100%; aspect-ratio: 9 / 16; max-height: 78dvh; border-radius: 16px; overflow: hidden; background: var(--surface); }
 .pframe iframe, .pframe > div { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
-.player.wide .pframe { aspect-ratio: 16 / 9; } /* a landscape recording (row with data-wide) */
+.player.wide .pframe { aspect-ratio: 16 / 9; }
 body[data-local-edit] .chap, body[data-local-edit] .poster { cursor: text; }
-@media (hover: hover) and (pointer: fine) { .chap:hover .exname { color: var(--accent); } .poster:hover { filter: brightness(.97); } }
 
-/* ---- 9. library · principles ---- */
-.lrow { display: block; text-decoration: none; color: inherit; margin-top: 10px; }
-.lrow .lbody { display: flex; flex-direction: column; gap: 4px; }
-.lrow .go { display: inline-flex; align-items: center; gap: 4px; margin-top: 8px; font: 600 15px/1 var(--sans); color: var(--accent); }
-.prow { margin-top: 10px; padding: 14px 16px; font: 400 20px/1.3 var(--display); color: var(--text); text-wrap: pretty; }
-.prow small { display: block; margin-top: 4px; font: italic 400 14px/1.4 var(--serif); color: var(--muted); }
+/* ---- 10. past practices: folds ---- */
+.fold > summary { list-style: none; display: flex; align-items: center; gap: 12px; min-height: 72px; cursor: pointer; }
+.fold > summary::-webkit-details-marker { display: none; }
+.fold > summary .dbody { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+.fold > summary .dname { font-size: 22px; font-weight: 600; letter-spacing: -.018em; line-height: 1.2; }
+.fold > summary .chev { transition: transform .3s var(--sheet); }
+.fold[open] > summary .chev { transform: rotate(180deg); }
+.fold .fbody { padding: 2px 0 20px; display: flex; flex-direction: column; }
+.fold[open] .fbody { animation: rise .3s var(--ease) both; }
+.fold .fbody p { margin-top: 6px; font-size: 15px; color: var(--dim); }
+.fold .fbody p b { color: var(--ink); }
+.fold .fbody .eyebrow { margin-top: 18px; }
+.intervals { display: flex; align-items: baseline; gap: 6px; flex-wrap: wrap; }
+.intervals .n { font: 600 32px/1 var(--num); }
+.intervals .u { font-size: 15px; color: var(--dim); margin-right: 8px; }
+.dose { display: flex; flex-direction: column; margin-top: 8px; }
+.dose > div { display: flex; align-items: baseline; gap: 10px; padding: 10px 0; }
+.dose > div + div { border-top: .5px solid var(--sep); }
+.dose .rname { flex: 1; }
+.dose .n { font: 600 22px/1 var(--num); }
+.dose .u { width: 58px; font-size: 13px; color: var(--dim); }
 
-/* ---- 10. your notes ---- */
+/* ---- 11. principles (kept; not linked from Home) ---- */
+.prow { padding: 14px 0; font-size: 20px; font-weight: 600; letter-spacing: -.016em; line-height: 1.3; text-wrap: pretty; }
+.prow small { display: block; margin-top: 4px; font-size: 14px; font-weight: 400; color: var(--dim); letter-spacing: -.005em; }
+
+/* ---- 12. your notes ---- */
 .send-row { display: flex; align-items: center; gap: 8px 12px; margin-top: 12px; flex-wrap: wrap; }
-textarea.nbox { width: 100%; min-height: 7.5rem; resize: vertical; font: 17px/1.5 var(--serif); color: var(--text); background: var(--card); border: 1px solid var(--rule-strong); border-radius: var(--r-in); padding: 12px 14px; margin-top: 4px; }
-.qlist { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
-.qlist li { position: relative; display: flex; flex-direction: column; gap: 4px; padding: 12px 44px 12px 14px; background: var(--card); border: 1px solid var(--rule); border-radius: var(--r-in); }
+textarea.nbox { min-height: 7.5rem; margin-top: 8px; }
+.qlist { list-style: none; margin: 8px 0 0; padding: 0; display: flex; flex-direction: column; }
+.qlist li { position: relative; display: flex; flex-direction: column; gap: 4px; padding: 12px 44px 12px 0; border-top: .5px solid var(--sep); }
 .qhead { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-.qlist .d { font: 600 13px/1.4 var(--sans); color: var(--muted); white-space: nowrap; }
-.qctx { font: 600 12px/1.3 var(--sans); color: var(--accent); background: var(--wash); border-radius: 999px; padding: 2px 9px; }
-.qt { font: 15px/1.45 var(--serif); color: var(--text); white-space: pre-wrap; }
-.qx { position: absolute; top: 4px; right: 4px; width: 40px; height: 40px; border: 0; background: none; color: var(--muted); font-size: 18px; line-height: 1; cursor: pointer; border-radius: 50%; display: grid; place-items: center; }
+.qlist .d { font-size: 13px; font-weight: 600; color: var(--dim); white-space: nowrap; }
+.qctx { font-size: 12px; font-weight: 600; color: var(--accent-ink); background: var(--wash); border-radius: 999px; padding: 2px 9px; }
+.qt { font-size: 15px; line-height: 1.45; white-space: pre-wrap; }
+.qx { position: absolute; top: 6px; right: -8px; width: 44px; height: 44px; color: var(--dim); font-size: 20px; line-height: 1; border-radius: 50%; display: grid; place-items: center; text-align: center; }
 .qmore { margin-top: 8px; display: flex; flex-direction: column; gap: 8px; align-items: flex-start; }
 .qmore .qlist { width: 100%; }
 .qtoggle, #copyall { padding-left: 0; min-height: 40px; }
 .nhist { margin-top: 16px; }
-.nh-item { padding: 8px 0; border-top: 1px solid var(--rule); }
-.nh-date { font: 600 13px/1.4 var(--sans); color: var(--muted); }
-.nh-text { margin: 4px 0 0; font: 15px/1.4 var(--sans); color: var(--soft); white-space: pre-wrap; }
+.nh-item { padding: 8px 0; border-top: .5px solid var(--sep); }
+.nh-date { font-size: 13px; font-weight: 600; color: var(--dim); }
+.nh-text { margin-top: 4px; font-size: 15px; color: var(--dim); white-space: pre-wrap; }
+.psec { margin-top: 28px; }
 
-/* ---- 11. hover · active · motion ---- */
 @media (hover: hover) and (pointer: fine) {
-  .tile:hover, .lrow:hover { border-color: var(--rule-strong); }
-  .send:hover, .hero:hover .cta { background: var(--accent-hover); }
-  .ghost:hover, #editbar button:hover { border-color: var(--accent); }
-  #fab:hover, .pillbtn:hover { background: rgba(58,90,128,.16); }
+  .door:hover .dname, .lrow:hover .rname, .chap:hover .exname, .fold > summary:hover .dname { color: var(--accent-ink); }
+  .send:hover, .go:hover { filter: brightness(1.06); }
+  #fab:hover { background: var(--fill-2); }
 }
-.tile:active, .lrow:active { border-color: var(--rule-strong); background: var(--bg); }
-.hero:active { filter: brightness(.98); }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
-
 </style>
 </head>
 <body>
 <!--
-  Jan's Practice Map — same build as Joe's (teleokinetic.github.io/joe-practice): home → screens,
-  #edit copy mode with data-keys, "Copy for Claude", quick-note +, Send to Tanner via FormSubmit.
-  Jan-specific: Strength is a plain circuit with form-demo frames linking to the YouTube Shorts;
-  Daily phrase is one continuous YouTube video with chapter rows that seek into it (start times are
-  copy keys ph.N.t, editable in #edit mode). Recordings open on YouTube (unlisted).
-  Copy edits Tanner makes in #edit mode live in his browser; "Copy for Claude" hands them to the next build,
-  or drop a copy.json beside this file to override keys for everyone.
+  Jan's Practice Map — v2 (Dec 2026), Strength Rebuild look. Home → Movement snacks (main), Feldenkrais
+  lessons, Your notes, Past practices. #edit copy mode with data-keys, "Copy for Claude", quick-note +,
+  Send to Tanner via FormSubmit. Daily phrase is one continuous YouTube video with chapter rows that
+  seek into it (start times are copy keys ph.N.t). Lessons and demos open on YouTube (unlisted).
+  Principles is kept as a screen (edit bar → Principles) but no longer linked from Home.
 -->
 <artifact-local>
 <div id="editbar">
@@ -234,12 +266,12 @@ textarea.nbox { width: 100%; min-height: 7.5rem; resize: vertical; font: 17px/1.
   <div class="edn" id="edn" aria-label="Go to screen">
     <span class="ednl">Screen</span>
     <button type="button" data-go="home">Home</button>
-    <button type="button" data-go="strength">Strength</button>
-    <button type="button" data-go="running">Running</button>
+    <button type="button" data-go="snacks">Movement snacks</button>
     <button type="button" data-go="phrase">Daily phrase</button>
-    <button type="button" data-go="library">Library</button>
-    <button type="button" data-go="principles">Principles</button>
+    <button type="button" data-go="lessons">Feldenkrais lessons</button>
+    <button type="button" data-go="past">Past practices</button>
     <button type="button" data-go="note">Your notes</button>
+    <button type="button" data-go="principles">Principles</button>
   </div>
 </div>
 </artifact-local>
@@ -249,45 +281,33 @@ textarea.nbox { width: 100%; min-height: 7.5rem; resize: vertical; font: 17px/1.
 <!-- ================= HOME ================= -->
 <section id="screen-home" class="screen" data-local-active="">
   <div class="topbar">
-    <span class="wordmark ed" data-key="title">Jan's Practice Map</span>
+    <div class="greet"><span class="greet-date" id="greet-date">&nbsp;</span><span class="greet-hi" id="greet-hi">Hello, Jan</span></div>
   </div>
 
-  <button class="hero" type="button" onclick="go('strength')">
-    <svg class="glyph" width="44" height="44" viewBox="0 0 44 44" fill="none" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M8 34c5-14 23-14 28 0"></path><path d="M15 34c2-7 12-7 14 0"></path><circle cx="22" cy="12" r="3.5" fill="#3A5A80" stroke="none"></circle></svg>
-    <span class="hname ed" data-key="week.strength.name">Strength</span>
-    <span class="hsub ed" data-key="week.strength.body">Stork squat, push-up, kickstand hinge. Two to five times per week. &lt;15min</span>
-    <span class="cta"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FBF9F4" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"></path></svg><span class="ed" data-key="week.strength.cta">Begin</span></span>
-  </button>
+  <div class="hero">
+    <span class="hk ed" data-key="home.kicker">On a work break</span>
+    <h1 class="htitle ed" data-key="home.title">Movement snacks</h1>
+    <span class="hsub ed" data-key="home.sub">Pick one movement.</span>
+  </div>
+  <span class="hill" aria-hidden="true">
+    <svg width="700" height="80" viewBox="-310 -50 700 80"><g fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"><path d="M-310 24 L0 24 C130 24 228 24 276 21 C312 19 330 8 350 8 C366 8 380 10 390 13"></path><path d="M318 8 C326 -10 374 -10 382 8"></path><circle cx="350" cy="-24" r="11" stroke-width="1.1"></circle></g><circle cx="350" cy="-24" r="5" fill="currentColor"></circle></svg>
+  </span>
+  <button class="go" type="button" onclick="go('snacks')"><span class="ed" data-key="home.cta">Begin</span></button>
 
-  <div class="two">
-    <button class="card tile" type="button" onclick="go('running')">
-      <span class="tname ed" data-key="week.run.name">Running</span>
-      <span class="tsub ed" data-key="week.run.body">Intervals. Run with one of your practices, or the three terrible oaths.</span>
-      <span class="tlast ed" data-key="week.run.dose">1–4 a week</span>
+  <nav class="doors">
+    <button class="door big" type="button" onclick="go('lessons')">
+      <span class="dbody"><span class="dname ed" data-key="home.lessons.name">Feldenkrais lessons</span><span class="rsub ed" data-key="home.lessons.sub">Revisit when you're curious</span></span>
+      <svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"></path></svg>
     </button>
-    <button class="card tile" type="button" onclick="go('phrase')">
-      <span class="tname ed" data-key="week.phrase.name">Daily phrase</span>
-      <span class="tsub ed" data-key="week.phrase.body">A few minutes to remember and enjoy your body.</span>
-      <span class="tlast ed" data-key="week.phrase.dose">4 movements</span>
+    <button class="door" type="button" onclick="go('note')">
+      <span class="dbody"><span class="dname ed" data-key="home.notes">Your notes</span></span>
+      <svg class="chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"></path></svg>
     </button>
-  </div>
-
-  <div class="card soft also" style="margin-top:12px; display:flex; flex-direction:column">
-    <p class="lbl ed" data-key="week.also.label">Also this week</p>
-    <div class="arow"><span class="an ed" data-key="week.snacks.name">Movement snacks</span><span class="dose ed" data-key="week.snacks.dose">during work</span></div>
-    <div class="arow"><span class="an ed" data-key="week.floor.name">Floor lesson</span><span class="dose ed" data-key="week.floor.dose">whenever you feel like it</span></div>
-  </div>
-
-  <div class="pills">
-    <button class="pillbtn" type="button" onclick="go('library')"><span class="ed" data-key="card.library.title">Library</span></button>
-    <button class="pillbtn" type="button" onclick="go('principles')"><span class="ed" data-key="card.principles.title">Principles</span></button>
-    <button class="pillbtn" type="button" onclick="go('note')"><span class="ed" data-key="card.note.title">Your notes</span></button>
-  </div>
-
-  <div class="card goal">
-    <p class="lbl ed" data-key="headed.label">Where you're headed</p>
-    <p class="gline ed" data-key="headed.sentence" style="margin:0">Strength has begun! Learning to enjoy it the way you have with running + developing basic capacity.</p>
-  </div>
+    <button class="door" type="button" onclick="go('past')">
+      <span class="dbody"><span class="dname ed" data-key="home.past">Past practices</span></span>
+      <svg class="chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"></path></svg>
+    </button>
+  </nav>
 
   <div class="home-foot">
     <span class="ed" data-key="wordmark">Personal Training for Meditators</span>
@@ -295,197 +315,158 @@ textarea.nbox { width: 100%; min-height: 7.5rem; resize: vertical; font: 17px/1.
   </div>
 </section>
 
-<!-- ================= STRENGTH ================= -->
-<section id="screen-strength" class="screen">
-  <div class="topbar"><button class="back" type="button" onclick="go('home')">‹ Home</button></div>
-  <div class="stitle ed" role="heading" aria-level="2" data-key="st.title">Strength</div>
-  <p class="sintro ed" data-key="st.intro">Keeping things easy on purpose. This block is about enjoyment and continuity, not capacity.</p>
+<!-- ================= MOVEMENT SNACKS ================= -->
+<section id="screen-snacks" class="screen">
+  <div class="topbar"><button class="back" type="button" onclick="go('home')"><svg class="ico" width="22" height="22" viewBox="0 0 24 24" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg>Home</button></div>
+  <h2 class="stitle ed" data-key="sn.title">Movement snacks</h2>
+  <p class="sintro ed" data-key="sn.intro">On a work break, pick one movement. Notice what you enjoy and notice when you want to rest.</p>
 
-  <div class="card soft softcard">
-    <p class="lbl ed" data-key="st.arrive.label">Arrive</p>
-    <p class="phrase ed" data-key="st.arrive.phrase">May I enjoy things just as they are?</p>
-    <span class="softbody"><span class="ed" data-key="st.arrive.body">Say it once before you begin, then rest in whatever is there. Drop it in mid-rep if it helps, or just move.</span> <span class="fk ed" data-key="st.arrive.alt">If another practice feels more alive, use that instead.</span></span>
+  <div class="rows closed">
+    <div class="snack">
+      <div class="sbody"><span class="rname ed" data-key="sn.1.name">Stork squat</span><span class="rsub ed" data-key="sn.1.cue">The support leg is there for balance. Keep the pelvis level, like a platter of champagne glasses that never tips.</span></div>
+      <a class="thumb" href="https://youtube.com/shorts/WCkEar01EBQ" target="_blank" rel="noopener" aria-label="Watch the stork squat demo"><img src="img/stork-frame.jpg" alt="" width="56" height="56"><span class="pl"><svg width="11" height="11" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"></path></svg></span></a>
+    </div>
+    <div class="snack">
+      <div class="sbody"><span class="rname ed" data-key="sn.2.name">Knee push-up</span><span class="rsub ed" data-key="sn.2.cue">Form cue: Slow down, slow up.</span></div>
+    </div>
+    <div class="snack mid">
+      <div class="sbody"><span class="rname ed" data-key="sn.3.name">Kickstand hinge</span><span class="rsub ed" data-key="sn.3.cue"></span></div>
+      <a class="thumb" href="https://youtube.com/shorts/LMGAD7TZWzQ" target="_blank" rel="noopener" aria-label="Watch the kickstand hinge demo"><img src="img/hinge-frame.jpg" alt="" width="56" height="56"><span class="pl"><svg width="11" height="11" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"></path></svg></span></a>
+    </div>
   </div>
 
-  <p class="lbl psec ed" data-key="st.circuit.label">The circuit</p>
-  <div class="card moves">
-    <div class="pstep vid"><span class="pn">1</span><div class="lbody">
-      <div class="meta"><div class="exname ed" data-key="st.1.name">Stork squat</div><span class="dur ed" data-key="st.1.dose">5–10 each side</span></div>
-      <div class="exbody ed" data-key="st.1.cue">The support leg is there for balance only — under a tenth of your weight. Keep the pelvis level: "a platter of champagne glasses that never tips"</div>
-    </div><a class="rowthumb" href="https://youtube.com/shorts/WCkEar01EBQ" target="_blank" rel="noopener" aria-label="Watch the stork squat form demo"><img src="img/stork-frame.jpg" alt="" width="64" height="64"><span class="play sm"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"></path></svg></span></a></div>
-    <div class="pstep"><span class="pn">2</span><div class="lbody">
-      <div class="meta"><div class="exname ed" data-key="st.2.name">Push-up, from the knees</div><span class="dur ed" data-key="st.2.dose">5–10</span></div>
-      <div class="exbody ed" data-key="st.2.cue">Slow down, slow up.</div>
-    </div></div>
-    <div class="pstep vid"><span class="pn">3</span><div class="lbody">
-      <div class="meta"><div class="exname ed" data-key="st.3.name">Kickstand hinge</div><span class="dur ed" data-key="st.3.dose">5–10 each side</span></div>
-      <div class="exbody ed" data-key="st.3.cue">The back leg is the kickstand. A slight bend in the front knee that stays exactly where it is. A mirror or your phone will tell you if it's turning into a squat.</div>
-    </div><a class="rowthumb" href="https://youtube.com/shorts/LMGAD7TZWzQ" target="_blank" rel="noopener" aria-label="Watch the kickstand hinge form demo"><img src="img/hinge-frame.jpg" alt="" width="64" height="64"><span class="play sm"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"></path></svg></span></a></div>
-  </div>
-
-  <p class="lbl psec ed" data-key="st.dose.label">The dose</p>
-  <div class="card" style="display:flex; flex-direction:column; gap:10px">
-    <span class="fn"><span class="fk ed" data-key="st.d1.k">Slow.</span><span class="ed" data-key="st.d1">30 to 60 seconds between movements. Two rounds if you do it in one go — that's the whole session.</span></span>
-    <span class="fn"><span class="fk ed" data-key="st.d2.k">Or spread it.</span><span class="ed" data-key="st.d2">One round is one triplet. Do one triplet in the morning, a second in the afternoon. Either works!</span></span>
-    <span class="fn"><span class="fk ed" data-key="st.d3.k">Two times a week is the minimum,</span><span class="ed" data-key="st.d3">four or five is the maximum.</span></span>
-  </div>
-
-  <p class="footnote ed" data-key="st.foot">If a movement starts to feel easy or you're unsure of how to progress, just shoot me a DM.</p>
-</section>
-
-<!-- ================= RUNNING ================= -->
-<section id="screen-running" class="screen">
-  <div class="topbar"><button class="back" type="button" onclick="go('home')">‹ Home</button></div>
-  <div class="stitle ed" role="heading" aria-level="2" data-key="run.title">Running</div>
-  <p class="sintro ed" data-key="run.intro">Fifteen intervals of 1:30 running, 0:30 walking. No frequency goal any more — a range, with both ends respected.</p>
-
-  <div class="card soft softcard">
-    <p class="lbl ed" data-key="run.freq.label">Frequency</p>
-    <span class="softbody"><span class="fk ed" data-key="run.freq.k1">One a week is the floor.</span> <span class="ed" data-key="run.freq.b1">Enough to hold what's built.</span> <span class="fk ed" data-key="run.freq.k2">Four is the ceiling.</span></span>
-  </div>
-
-  <p class="lbl psec ed" data-key="run.images.label">Some images you've found useful</p>
-  <div class="card moves">
-    <div class="pstep"><span class="pn">1</span><div class="lbody">
-      <div class="exname ed" data-key="run.i1.name">Eyeballs along the spine</div>
-      <div class="exbody ed" data-key="run.i1.body">Spine awareness; rotation</div>
-    </div></div>
-    <div class="pstep"><span class="pn">2</span><div class="lbody">
-      <div class="exname ed" data-key="run.i2.name">The doll on strings</div>
-      <div class="exbody ed" data-key="run.i2.body">Hands and legs pulling the whole movement through strings.</div>
-    </div></div>
-    <div class="pstep"><span class="pn">3</span><div class="lbody">
-      <div class="exname ed" data-key="run.i3.name">Two small plates</div>
-      <div class="exbody ed" data-key="run.i3.body">Near the spine, initiating the movement.</div>
-    </div></div>
-  </div>
-
-  <p class="lbl psec ed" data-key="run.methods.label">Methods</p>
-  <div class="card" style="display:flex; flex-direction:column; gap:10px">
-    <span class="fn"><span class="fk ed" data-key="run.m1.k">Listen for enjoyment.</span><span class="ed" data-key="run.m1">As you run, listen for and inquire into pleasurable sensation. What feels good?</span></span>
-    <span class="fn"><span class="fk ed" data-key="run.m2.k">Attuning to spaciousness while moving.</span><span class="ed" data-key="run.m2">The guided recording, below.</span></span>
-  </div>
-
-  <p class="lbl psec ed" data-key="run.found.label">The foundation</p>
-  <a class="card lrow" style="margin-top:0" href="https://youtu.be/kOFQGXPjXrY" target="_blank" rel="noopener">
-    <span class="lbody">
-      <span class="meta"><span class="exname ed" data-key="run.r1.name">Attuning to Spaciousness While Moving</span><span class="dur ed" data-key="run.r1.dur">14 min</span></span>
-      <span class="exbody ed" data-key="run.r1.what">Guided recording.</span>
-    </span>
-    <span class="go">Listen ↗</span>
-  </a>
-  <a class="card lrow" href="https://youtu.be/TIK1rVIuaSI" target="_blank" rel="noopener">
-    <span class="lbody">
-      <span class="meta"><span class="exname ed" data-key="run.r2.name">Loosening Up to Run — Part 1</span><span class="dur ed" data-key="run.r2.dur">14 min</span></span>
-      <span class="exbody ed" data-key="run.r2.what">The side-lying taster: knee and hand glides, pelvis and ribcage turning together.</span>
-    </span>
-    <span class="go">Listen ↗</span>
-  </a>
-  <p class="footnote ed" data-key="run.foot"></p>
+  <button class="phcard" type="button" onclick="go('phrase')">
+    <span class="pthumb"><img src="img/phrase-thumb.jpg" alt="" width="52" height="92"></span>
+    <span class="pbody"><span class="pk ed" data-key="sn.ph.k">Or</span><span class="rname ed" data-key="sn.ph.name">The daily movement phrase</span><span class="rsub ed" data-key="sn.ph.sub">Four movements, in order</span></span>
+    <svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"></path></svg>
+  </button>
 </section>
 
 <!-- ================= DAILY PHRASE ================= -->
 <section id="screen-phrase" class="screen">
-  <div class="topbar"><button class="back" type="button" onclick="go('home')">‹ Home</button></div>
-  <div class="stitle ed" role="heading" aria-level="2" data-key="ph.title">Daily phrase</div>
-  <p class="sintro ed" data-key="ph.intro">Listen for enjoyment.</p>
+  <div class="topbar"><button class="back" type="button" onclick="go('snacks')"><svg class="ico" width="22" height="22" viewBox="0 0 24 24" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg>Movement snacks</button></div>
+  <h2 class="stitle ed" data-key="ph.title">Daily phrase</h2>
 
-  <div class="card moves" id="ph-chapters">
-    <button class="pstep chap" type="button" data-chap="1"><span class="pn">1</span><span class="exname ed" data-key="ph.1.name">Expanding Water &amp; Cloud</span><span class="tc ed" data-key="ph.1.t">0:00</span></button>
-    <button class="pstep chap" type="button" data-chap="2"><span class="pn">2</span><span class="exname ed" data-key="ph.2.name">Rotational Embrace</span><span class="tc ed" data-key="ph.2.t">0:24</span></button>
-    <button class="pstep chap" type="button" data-chap="3"><span class="pn">3</span><span class="exname ed" data-key="ph.3.name">The Fixer</span><span class="tc ed" data-key="ph.3.t">0:54</span></button>
-    <button class="pstep chap" type="button" data-chap="4" data-video="pTJ_Nj2snsY" data-wide=""><span class="pn">4</span><span class="exname ed" data-key="ph.4.name">Tracing the Horizon</span><span class="tc ed" data-key="ph.4.t">own video</span></button>
-  </div>
-  <p class="footnote ed" data-key="ph.foot" style="margin-top:8px">One continuous video. Tap a movement to jump to it.</p>
-
-  <div class="card pcard" id="ph-card">
-    <button class="poster" id="ph-poster" type="button" aria-label="Play Jan's Movement Phrase"><img src="img/phrase-thumb.jpg" alt="" width="118" height="210"><span class="play"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"></path></svg></span></button>
-    <div class="ptext">
-      <span class="vtitle ed" data-key="ph.v.name">Jan's Movement Phrase</span>
-      <span class="vsub ed" data-key="ph.v.sub">All four movements, in order. Follow along.</span>
+  <div class="vcard" id="ph-card">
+    <button class="poster" id="ph-poster" type="button" aria-label="Play Jan's Movement Phrase"><img src="img/phrase-thumb.jpg" alt="" width="112" height="200"><span class="play"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"></path></svg></span></button>
+    <div class="vtext">
+      <span class="rname ed" data-key="ph.v.name">Jan's Movement Phrase</span>
+      <span class="rsub ed" data-key="ph.v.sub">All four movements, in order. Follow along.</span>
       <a class="tc" id="ph-open" href="https://youtube.com/shorts/nHD8NzC4JkI" target="_blank" rel="noopener">Open in YouTube ↗</a>
     </div>
   </div>
   <artifact-local>
   <div class="player" id="ph-player" hidden=""><div class="pframe"><div id="ph-yt"></div></div></div>
-  <p class="nstatus" id="ph-status" style="margin-top:8px"></p>
+  <p class="nstatus" id="ph-status"></p>
   </artifact-local>
 
-  <p class="lbl psec ed" data-key="ph.desk.label">At the desk</p>
-  <div class="card" style="display:flex; flex-direction:column; gap:10px">
-    <span class="fn"><span class="fk ed" data-key="ph.k1.k">End of a work block.</span><span class="ed" data-key="ph.k1">One minute of movement during the day.</span></span>
-    <span class="fn"><span class="fk ed" data-key="ph.k2.k">Reading as a body.</span><span class="ed" data-key="ph.k2">Keep the body at the periphery, like the wall behind the monitor.</span></span>
-  </div>
-  <p class="footnote ed" data-key="ph.foot2"></p>
-</section>
-
-<!-- ================= LIBRARY ================= -->
-<section id="screen-library" class="screen">
-  <div class="topbar"><button class="back" type="button" onclick="go('home')">‹ Home</button></div>
-  <div class="stitle ed" role="heading" aria-level="2" data-key="library.title">Library</div>
-  <p class="sintro ed" data-key="library.intro">Practice recordings. The floor lessons work through novelty — return to them occasionally rather than daily.</p>
-  <a class="card lrow" style="margin-top:0" href="https://youtu.be/kOFQGXPjXrY" target="_blank" rel="noopener">
-    <span class="lbody">
-      <span class="meta"><span class="exname ed" data-key="lib.1.name">Attuning to Spaciousness While Moving</span><span class="dur ed" data-key="lib.1.dur">14 min</span></span>
-      <span class="exbody ed" data-key="lib.1.what">Finding the space that is always available by inhabiting your body in the environment.</span>
-    </span>
-    <span class="go">Listen ↗</span>
-  </a>
-  <a class="card lrow" href="https://youtu.be/TIK1rVIuaSI" target="_blank" rel="noopener">
-    <span class="lbody">
-      <span class="meta"><span class="exname ed" data-key="lib.2.name">Loosening Up to Run — Part 1</span><span class="dur ed" data-key="lib.2.dur">14 min</span></span>
-      <span class="exbody ed" data-key="lib.2.what">The side-lying taster: knee and hand glides, pelvis and ribcage turning together.</span>
-    </span>
-    <span class="go">Listen ↗</span>
-  </a>
-  <a class="card lrow" href="https://youtu.be/tC25vqSJ2H0" target="_blank" rel="noopener">
-    <span class="lbody">
-      <span class="meta"><span class="exname ed" data-key="lib.3.name">Loosening Up to Run — Full Lesson</span><span class="dur ed" data-key="lib.3.dur">31 min</span></span>
-      <span class="exbody ed" data-key="lib.3.what">Both sides. The head joining, then differentiating; shoulder–pelvis counter-rotation.</span>
-    </span>
-    <span class="go">Listen ↗</span>
-  </a>
-  <a class="card lrow" href="https://youtu.be/R4mtynmE5NM" target="_blank" rel="noopener">
-    <span class="lbody">
-      <span class="meta"><span class="exname ed" data-key="lib.4.name">When One Part Moves, the Whole Body Responds</span><span class="dur ed" data-key="lib.4.dur">29 min</span></span>
-      <span class="exbody ed" data-key="lib.4.what">Tiny knee tilts rippling through everything — desk-sized by the end.</span>
-    </span>
-    <span class="go">Listen ↗</span>
-  </a>
-  <a class="card lrow" href="https://youtu.be/GnDqNwKVMtM" target="_blank" rel="noopener">
-    <span class="lbody">
-      <span class="meta"><span class="exname ed" data-key="lib.5.name">Connecting Head &amp; Pelvis</span><span class="dur ed" data-key="lib.5.dur">27 min</span></span>
-      <span class="exbody ed" data-key="lib.5.what">The spine as a rail connecting all the stations.</span>
-    </span>
-    <span class="go">Listen ↗</span>
-  </a>
-  <div class="card lrow">
-    <span class="lbody">
-      <span class="meta"><span class="exname ed" data-key="lib.6.name">Jaw, Head &amp; Pelvis</span><span class="dur ed" data-key="lib.6.dur">27 min</span></span>
-      <span class="exbody ed" data-key="lib.6.what">Holding the jaw still while head and pelvis roll — the “bamboozling phenomenon.”</span>
-    </span>
-    <span style="margin-top:8px; display:inline-block"><span class="chip ed" data-key="lib.6.chip">audio coming</span></span>
+  <span class="eyebrow ed" data-key="ph.foot" style="margin-top: 26px">Tap a movement to jump to it</span>
+  <div class="chaps" id="ph-chapters">
+    <button class="chap" type="button" data-chap="1"><span class="pn">1</span><span class="exname ed" data-key="ph.1.name">Expanding Water &amp; Cloud</span><span class="ctime tc ed" data-key="ph.1.t">0:00</span></button>
+    <button class="chap" type="button" data-chap="2"><span class="pn">2</span><span class="exname ed" data-key="ph.2.name">Rotational Embrace</span><span class="ctime tc ed" data-key="ph.2.t">0:24</span></button>
+    <button class="chap" type="button" data-chap="3"><span class="pn">3</span><span class="exname ed" data-key="ph.3.name">The Fixer</span><span class="ctime tc ed" data-key="ph.3.t">0:54</span></button>
+    <button class="chap" type="button" data-chap="4" data-video="pTJ_Nj2snsY" data-wide=""><span class="pn">4</span><span class="exname ed" data-key="ph.4.name">Tracing the Horizon</span><span class="ctime word tc ed" data-key="ph.4.t">own video</span></button>
   </div>
 </section>
 
-<!-- ================= PRINCIPLES ================= -->
+<!-- ================= FELDENKRAIS LESSONS ================= -->
+<section id="screen-lessons" class="screen">
+  <div class="topbar"><button class="back" type="button" onclick="go('home')"><svg class="ico" width="22" height="22" viewBox="0 0 24 24" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg>Home</button></div>
+  <h2 class="stitle ed" data-key="fl.title">Feldenkrais lessons</h2>
+  <p class="sintro ed" data-key="fl.intro">Revisit when you're curious.</p>
+
+  <div class="rows closed">
+    <a class="lrow" href="https://youtu.be/R4mtynmE5NM" target="_blank" rel="noopener">
+      <span class="lplay"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"></path></svg></span>
+      <span class="lbody"><span class="tag ed" data-key="fl.tag">Start here</span><span class="rname ed" data-key="fl.1.name">When One Part Moves, the Whole Body Responds</span><span class="rsub ed" data-key="fl.1.what">Tiny knee tilts rippling through the whole body, small enough to try at your desk by the end.</span></span>
+      <span class="min"><span class="n ed" data-key="fl.1.dur">29</span> <span class="u">min</span></span>
+    </a>
+    <a class="lrow" href="https://youtu.be/GnDqNwKVMtM" target="_blank" rel="noopener">
+      <span class="lplay"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"></path></svg></span>
+      <span class="lbody"><span class="rname ed" data-key="fl.2.name">Connecting Head &amp; Pelvis</span><span class="rsub ed" data-key="fl.2.what">The spine as a rail connecting all the stations.</span></span>
+      <span class="min"><span class="n ed" data-key="fl.2.dur">27</span> <span class="u">min</span></span>
+    </a>
+    <a class="lrow" href="https://youtu.be/TIK1rVIuaSI" target="_blank" rel="noopener">
+      <span class="lplay"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"></path></svg></span>
+      <span class="lbody"><span class="rname ed" data-key="fl.3.name">Loosening Up to Run · Short version</span><span class="rsub ed" data-key="fl.3.what">Side-lying knee and hand glides. Notice how the pelvis and ribcage turn together.</span></span>
+      <span class="min"><span class="n ed" data-key="fl.3.dur">14</span> <span class="u">min</span></span>
+    </a>
+    <a class="lrow" href="https://youtu.be/tC25vqSJ2H0" target="_blank" rel="noopener">
+      <span class="lplay"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"></path></svg></span>
+      <span class="lbody"><span class="rname ed" data-key="fl.4.name">Loosening Up to Run · Full lesson</span><span class="rsub ed" data-key="fl.4.what">Explore both sides, how the head joins in, and how the shoulders and pelvis turn in opposite directions.</span></span>
+      <span class="min"><span class="n ed" data-key="fl.4.dur">31</span> <span class="u">min</span></span>
+    </a>
+  </div>
+
+  <span class="eyebrow ga ed" data-key="ga.label">Guided awareness</span>
+  <div class="rows closed">
+    <a class="lrow" href="https://youtu.be/kOFQGXPjXrY" target="_blank" rel="noopener">
+      <span class="lplay"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"></path></svg></span>
+      <span class="lbody"><span class="rname ed" data-key="ga.name">Attuning to Spaciousness While Moving</span><span class="rsub ed" data-key="ga.what">Find the space that's already available as you inhabit your body and surroundings.</span></span>
+      <span class="min"><span class="n ed" data-key="ga.dur">14</span> <span class="u">min</span></span>
+    </a>
+  </div>
+</section>
+
+<!-- ================= PAST PRACTICES ================= -->
+<section id="screen-past" class="screen">
+  <div class="topbar"><button class="back" type="button" onclick="go('home')"><svg class="ico" width="22" height="22" viewBox="0 0 24 24" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg>Home</button></div>
+  <h2 class="stitle ed" data-key="past.title">Past practices</h2>
+  <p class="sintro ed" data-key="past.intro">Here if you want to come back to them.</p>
+
+  <div class="rows closed">
+    <details class="fold" open>
+      <summary>
+        <span class="dbody"><span class="dname ed" data-key="past.run.name">Running</span><span class="rsub ed" data-key="past.run.sub">Intervals, one to four a week</span></span>
+        <svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg>
+      </summary>
+      <div class="fbody">
+        <div class="intervals"><span class="n">15 × 1:30</span><span class="u">run</span><span class="n">0:30</span><span class="u">walk</span></div>
+        <p><b class="ed" data-key="run.freq.k1">One a week is the floor.</b> <span class="ed" data-key="run.freq.b1">Enough to hold what's built.</span> <b class="ed" data-key="run.freq.k2">Four is the ceiling.</b></p>
+        <span class="eyebrow ed" data-key="run.images.label">Images you've found useful</span>
+        <p><b class="ed" data-key="run.i1.name">Eyeballs along the spine.</b> <span class="ed" data-key="run.i1.body">Spine awareness; rotation.</span></p>
+        <p><b class="ed" data-key="run.i2.name">The doll on strings.</b> <span class="ed" data-key="run.i2.body">Hands and legs pulling the whole movement through strings.</span></p>
+        <p><b class="ed" data-key="run.i3.name">Two small plates.</b> <span class="ed" data-key="run.i3.body">Near the spine, initiating the movement.</span></p>
+        <span class="eyebrow ed" data-key="run.methods.label">Method</span>
+        <p><b class="ed" data-key="run.m1.k">Listen for enjoyment.</b> <span class="ed" data-key="run.m1">As you run, listen for and inquire into pleasurable sensation. What feels good?</span></p>
+      </div>
+    </details>
+    <details class="fold">
+      <summary>
+        <span class="dbody"><span class="dname ed" data-key="past.st.name">Strength circuit</span><span class="rsub ed" data-key="past.st.sub">Stork squat, push-up, kickstand hinge</span></span>
+        <svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg>
+      </summary>
+      <div class="fbody">
+        <p style="margin-top:0"><b class="ed" data-key="st.arrive.label">Arrive:</b> <span class="ed" data-key="st.arrive.phrase">“May I enjoy things just as they are?”</span></p>
+        <div class="dose">
+          <div><span class="rname ed" data-key="st.1.name">Stork squat</span><span class="n ed" data-key="st.1.dose">5–10</span><span class="u">each side</span></div>
+          <div><span class="rname ed" data-key="st.2.name">Push-up, from the knees</span><span class="n ed" data-key="st.2.dose">5–10</span><span class="u"></span></div>
+          <div><span class="rname ed" data-key="st.3.name">Kickstand hinge</span><span class="n ed" data-key="st.3.dose">5–10</span><span class="u">each side</span></div>
+        </div>
+        <p class="ed" data-key="st.d1">30 to 60 seconds between movements. Two rounds in one go, or one round morning and afternoon. Two to five times a week.</p>
+      </div>
+    </details>
+  </div>
+</section>
+
+<!-- ================= PRINCIPLES (kept; reach it from the edit bar) ================= -->
 <section id="screen-principles" class="screen">
-  <div class="topbar"><button class="back" type="button" onclick="go('home')">‹ Home</button></div>
-  <div class="stitle ed" role="heading" aria-level="2" data-key="principles.title">Principles</div>
+  <div class="topbar"><button class="back" type="button" onclick="go('home')"><svg class="ico" width="22" height="22" viewBox="0 0 24 24" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg>Home</button></div>
+  <h2 class="stitle ed" data-key="principles.title">Principles</h2>
   <p class="sintro ed" data-key="principles.intro">A few things that have resonated along the way.</p>
-  <div class="card prow" style="margin-top:0"><span class="ed" data-key="p.1">Energy surplus, not depletion.</span><small class="ed" data-key="p.1.src">From the very first call</small></div>
-  <div class="card prow"><span class="ed" data-key="p.2">Cut at the turning point — where enjoyment starts becoming exhaustion.</span><small class="ed" data-key="p.2.src">The forest runs</small></div>
-  <div class="card prow"><span class="ed" data-key="p.3">Getting kicked out of awareness is an effect of practice, not a failure.</span><small class="ed" data-key="p.3.src">Purpose, method, effects, results</small></div>
-  <div class="card prow"><span class="ed" data-key="p.4"></span><small class="ed" data-key="p.4.src"></small></div>
-  <div class="card prow"><span class="ed" data-key="p.5"></span><small class="ed" data-key="p.5.src"></small></div>
+  <div class="rows closed">
+    <div class="prow"><span class="ed" data-key="p.1">Energy surplus, not depletion.</span><small class="ed" data-key="p.1.src">From the very first call</small></div>
+    <div class="prow"><span class="ed" data-key="p.2">Cut at the turning point — where enjoyment starts becoming exhaustion.</span><small class="ed" data-key="p.2.src">The forest runs</small></div>
+    <div class="prow"><span class="ed" data-key="p.3">Getting kicked out of awareness is an effect of practice, not a failure.</span><small class="ed" data-key="p.3.src">Purpose, method, effects, results</small></div>
+  </div>
 </section>
 
 <!-- ================= YOUR NOTES ================= -->
 <section id="screen-note" class="screen">
-  <div class="topbar"><button class="back" type="button" onclick="go('home')">‹ Home</button><artifact-local><button class="reset" type="button" onclick="clearNote()">Clear draft</button></artifact-local></div>
-  <div class="stitle ed" role="heading" aria-level="2" data-key="note.title">Your notes</div>
+  <div class="topbar"><button class="back" type="button" onclick="go('home')"><svg class="ico" width="22" height="22" viewBox="0 0 24 24" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg>Home</button><artifact-local><button class="reset" type="button" onclick="clearNote()">Clear draft</button></artifact-local></div>
+  <h2 class="stitle ed" data-key="note.title">Your notes</h2>
   <p class="sintro ed" data-key="note.intro">Anything you notice between sessions — send it over whenever.</p>
-  <p class="lbl ed" data-key="note.compose.label">What are you noticing?</p>
+  <span class="eyebrow ed" data-key="note.compose.label" style="margin-top: 22px">What are you noticing?</span>
   <artifact-local>
     <textarea class="nbox" id="note-main" placeholder="This week…"></textarea>
     <div class="send-row">
@@ -495,10 +476,10 @@ textarea.nbox { width: 100%; min-height: 7.5rem; resize: vertical; font: 17px/1.
     </div>
     <div class="nhist" id="nhist"></div>
   </artifact-local>
-  <p class="lbl psec ed" data-key="note.list.label">Notes you've added</p>
+  <span class="eyebrow psec ed" data-key="note.list.label">Notes you've added</span>
   <artifact-local>
-    <p class="footnote" id="qempty" style="margin-top:0">Nothing yet — tap + on any screen to jot one.</p>
-    <p class="footnote" id="qnone" style="margin-top:0" hidden="">Nothing new since you last shared.</p>
+    <p class="footnote" id="qempty" style="margin-top:6px">Nothing yet — tap + on any screen to jot one.</p>
+    <p class="footnote" id="qnone" style="margin-top:6px" hidden="">Nothing new since you last shared.</p>
     <ul class="qlist" id="qlist"></ul>
     <div class="qmore" id="qmore"></div>
     <button class="reset" id="copyall" type="button" hidden="">Copy all notes</button>
@@ -508,9 +489,9 @@ textarea.nbox { width: 100%; min-height: 7.5rem; resize: vertical; font: 17px/1.
 
 </main>
 
-<button id="fab" type="button" artifact-local="" aria-controls="sheet" aria-expanded="false" aria-label="Quick note"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg></button>
+<button id="fab" type="button" artifact-local="" aria-controls="sheet" aria-expanded="false" aria-label="Quick note"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg></button>
 <div id="sheet" artifact-local="" hidden="">
-  <p class="lbl" id="sheet-lbl">Quick note</p>
+  <p class="eyebrow" id="sheet-lbl">Quick note</p>
   <textarea id="sheet-text" placeholder="What did you notice?"></textarea>
   <div class="rowb">
     <button class="ghost" id="sheet-cancel" type="button">Cancel</button>
@@ -520,7 +501,7 @@ textarea.nbox { width: 100%; min-height: 7.5rem; resize: vertical; font: 17px/1.
 
 <script>
 /* ---------- navigation (per-viewer) ---------- */
-var SCREENS = ['home', 'strength', 'running', 'phrase', 'library', 'principles', 'note'];
+var SCREENS = ['home', 'snacks', 'phrase', 'lessons', 'past', 'principles', 'note'];
 function go(name, force) {
   if (document.body.hasAttribute('data-local-edit') && !force) return; /* editing copy: cards don't navigate — use the edit bar's screen row */
   SCREENS.forEach(function (s) {
@@ -538,7 +519,7 @@ document.getElementById('edn').addEventListener('click', function (ev) { var b =
    repo — survives for every viewer) → this browser's localStorage → the page's defaults.
    "Copy for Claude" puts every key on the clipboard so the next build can bake it in. */
 var EDS = Array.prototype.slice.call(document.querySelectorAll('.ed'));
-var CKEY = 'jan-map-copy-v1';
+var CKEY = 'jan-map-copy-v2'; /* v2 layout (Dec 2026): v1 copy edits don't carry over */
 var edst = document.getElementById('edst'), edT;
 function note(msg, hold) { edst.textContent = msg; clearTimeout(edT); if (!hold) edT = setTimeout(function () { edst.textContent = ''; }, 1800); }
 function collect() { var o = {}; EDS.forEach(function (el) { var k = el.getAttribute('data-key'); if (k) o[k] = el.textContent; }); return o; }
@@ -800,6 +781,15 @@ document.getElementById('copyall').onclick = function () {
   if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done, done); else done();
 };
 function clearNote() { noteMain.value = ''; try { localStorage.setItem(NKEY, ''); } catch (e) {} nstatus.textContent = 'Cleared.'; }
+</script>
+<script>
+/* ---------- home greeting: date and time of day ---------- */
+(function () {
+  var d = new Date(), h = d.getHours();
+  var hi = h >= 5 && h < 12 ? 'Good morning' : h >= 12 && h < 17 ? 'Good afternoon' : 'Good evening';
+  document.getElementById('greet-hi').textContent = hi + ', Jan';
+  try { document.getElementById('greet-date').textContent = d.toLocaleDateString(undefined, { weekday: 'long', month: 'long', day: 'numeric' }); } catch (e) {}
+})();
 </script>
 <script>if ('serviceWorker' in navigator && location.protocol !== 'file:') { navigator.serviceWorker.register('sw.js').catch(function(){}); }</script>
 
